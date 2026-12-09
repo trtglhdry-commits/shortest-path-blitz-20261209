@@ -19,8 +19,10 @@ INF = 1 << 62
 
 
 def main():
-    in_dir = os.environ.get("SPB_INPUT_DIR", "/input")
-    out_dir = os.environ.get("SPB_OUTPUT_DIR", "/output")
+    # The harness mounts /input and /output: in docker they are literal
+    # paths, under the local process driver they arrive as env vars.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or os.environ.get("SPB_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("SPB_OUTPUT_DIR", "/output")
 
     names = os.listdir(in_dir)
     # The harness places exactly one case file in /input.
